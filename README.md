@@ -1,33 +1,54 @@
-# React Chrome Extension Boilerplate
+# Shield: Advanced AdBlock Chrome Extension
+
+Shield is a lightweight, efficient ad-blocking extension for Chrome built with **TypeScript** and **Webpack**. It utilizes modern Chrome extension APIs to provide a cleaner browsing experience.
+
+## Features
+
+- **Declarative Net Request (DNR) Blocking**: Uses high-performance native browser APIs to block common ad-serving domains (Doubleclick, Google Syndication, etc.) before they even load.
+- **Custom Content Script Filtering**: Dynamic DOM manipulation to hide ad-related elements on popular news sites like *The New York Times*.
+- **TypeScript Core**: Built with strict type safety for reliability and maintainability.
+- **Modern Build Pipeline**: Optimized with Webpack for minimal bundle size and fast execution.
+
+## 🛠 Tech Stack
+
+- **Language**: [TypeScript](https://www.typescriptlang.org/)
+- **Build Tool**: [Webpack 5](https://webpack.js.org/)
+- **API**: Chrome Extensions Manifest V3
+- **CSS**: Vanilla CSS
 
 ## Getting Started
 
-1. `npm i` to install dependancies
-2. `npm start` to start running the fast development mode Webpack build process that bundle files into the `dist` folder
-3. `npm i --save-dev <package_name>` to install new packages
+### Prerequisites
 
-## Loading The Chrome Extension
+- [Node.js](https://nodejs.org/) (v16+ recommended)
+- [npm](https://www.npmjs.com/)
 
-1. Open Chrome and navigate to `chrome://extensions/`
-2. Toggle on `Developer mode` in the top right corner
-3. Click `Load unpacked`
-4. Select the entire `dist` folder
+### Installation
 
-# Important Initial Steps
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/dev-marian-vybyranyi/add-blocker-chrome-extension.git
+   cd add-blocker-chrome-extension
+   ```
 
-1. `git init` to start a new git repo for tracking your changes, do an initial base commit with all the default files
-2. Update `package.json`, important fields include `author`, `version`, `name` and `description`
-3. Update `manifest.json`, important fields include `version`, `name` and `description`
-4. Update `webpack.commmon.js`, the title in the `getHtmlPlugins` function should be your extension name
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-# Production Build
+3. **Build the extension**:
+   ```bash
+   npm run build
+   ```
 
-1. `npm run build` to generate a minimized production build in the `dist` folder
-2. ZIP the entire `dist` folder (e.g. `dist.zip`)
-3. Publish the ZIP file on the Chrome Web Store Developer Dashboard!
+4. **Load into Chrome**:
+   - Open Chrome and navigate to `chrome://extensions/`.
+   - Enable **Developer mode** (top right).
+   - Click **Load unpacked** and select the `dist` folder in this project directory.
 
-## Important Default Boilerplate Notes
+## Project Structure
 
-- Folders get flattened, static references to images from HTML do not need to be relative (i.e. `icon.png` instead of `../static/icon.png`)
-- Importing local ts/tsx/css files should be relative, since Webpack will build a dependancy graph using these paths
-- Update the manifest file as per usual for chrome related permissions, references to files in here should also be flattened and not be relative
+- `src/static/manifest.json`: Extension configuration and permissions.
+- `src/static/rules.json`: Declarative blocking rules for ad domains.
+- `src/contentScript/contentScript.ts`: Logic for DOM-based ad removal.
+- `webpack.common.js`: Core build configuration.
